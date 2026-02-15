@@ -1,0 +1,21 @@
+# Core dependencies
+optimum>=1.17.0
+transformers>=4.36.0
+torch>=2.1.0
+numpy>=1.24.0
+
+# For ONNX export
+# Uncomment the line below to enable ONNX export:
+# optimum[exporters]>=1.17.0
+
+# For ONNX Runtime validation
+# onnxruntime>=1.16.0
+
+# For diffusion model export
+# diffusers>=0.25.0
+
+# Configuration
+pyyaml>=6.0
+
+# Testing
+pytest>=7.0.0

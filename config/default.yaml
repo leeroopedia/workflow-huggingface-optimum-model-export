@@ -1,0 +1,29 @@
+# Default configuration for the model export workflow.
+#
+# Override any of these values via command-line arguments or by creating
+# a custom YAML file and passing it with --config.
+
+# Model settings
+model:
+  name: "bert-base-uncased"         # HuggingFace Hub model ID or local path
+  task: null                         # Auto-detected if null
+  library: null                      # Auto: transformers, diffusers, timm, sentence_transformers
+
+# Export settings
+export:
+  format: "onnx"                     # Export backend: onnx, tflite
+  output_dir: "./exported_model"     # Output directory for exported artifacts
+  int_dtype: "int64"                 # Integer dtype: int64, int32, int8
+  float_dtype: "fp32"               # Float dtype: fp32, fp16, bf16
+
+# Validation settings
+validation:
+  enabled: true                      # Whether to validate after export
+  strict_shapes: true                # Raise on shape mismatches
+  # atol_override: null              # Override default tolerance (e.g. 1e-4)
+
+# Runtime settings
+runtime:
+  device: null                       # Device: cpu, cuda:0, etc. (null = auto)
+  cache_dir: null                    # Model cache directory (null = default HF cache)
+  token: null                        # HuggingFace auth token (null = use cached login)
